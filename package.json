@@ -1,0 +1,14 @@
+{
+  "name": "ipl-win-predictor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prestart": "node scripts/ensure-model-data.mjs",
+    "start": "node server.mjs",
+    "build:model": "node scripts/build-model-data.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

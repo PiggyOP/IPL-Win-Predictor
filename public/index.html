@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SRH vs RCB Live Win Predictor</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="score-band">
+        <div class="match-kicker">IPL 2026 Match 67 · Live</div>
+        <div class="top-line">
+          <div>
+            <h1>SRH vs RCB Win Predictor</h1>
+            <p id="live-equation">Fetching live score...</p>
+          </div>
+          <div class="live-actions">
+            <button id="refresh-button" type="button" aria-label="Refresh live score">
+              Refresh
+            </button>
+            <div id="live-state" class="status-pill">Connecting</div>
+            <div id="auto-refresh-line" class="refresh-note">Auto refresh on</div>
+          </div>
+        </div>
+        <div id="score-grid" class="score-grid blocked">
+          <div>
+            <span>Sunrisers Hyderabad</span>
+            <strong id="srh-score">--</strong>
+          </div>
+          <div>
+            <span>Royal Challengers Bengaluru</span>
+            <strong id="rcb-score">--</strong>
+          </div>
+          <div>
+            <span>Target</span>
+            <strong id="target-score">--</strong>
+          </div>
+          <div>
+            <span>Required Rate</span>
+            <strong id="required-rate">--</strong>
+          </div>
+        </div>
+      </section>
+
+      <section id="blocked-panel" class="blocked-panel">
+        <h2>Waiting for a live score</h2>
+        <p>
+          The predictor is locked until the server successfully pulls the current SRH-RCB
+          score from a live score source.
+        </p>
+        <p id="blocked-detail"></p>
+      </section>
+
+      <section id="predictor-panel" class="predictor-panel is-hidden">
+        <div class="probability-area">
+          <div class="win-heading">
+            <span id="source-line">Live source pending</span>
+            <span id="sample-line">Historical sample pending</span>
+          </div>
+          <p id="model-explanation" class="model-explanation"></p>
+          <div class="probability-bars">
+            <div class="bar-team">
+              <div class="team-label">
+                <span>RCB</span>
+                <strong id="rcb-probability">--%</strong>
+              </div>
+              <div class="bar-track">
+                <div id="rcb-bar" class="bar-fill rcb"></div>
+              </div>
+            </div>
+            <div class="bar-team">
+              <div class="team-label">
+                <span>SRH</span>
+                <strong id="srh-probability">--%</strong>
+              </div>
+              <div class="bar-track">
+                <div id="srh-bar" class="bar-fill srh"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-grid">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>First Innings Total</h2>
+              <span id="target-note">Live total</span>
+            </div>
+            <div class="total-control">
+              <button id="total-down" type="button" aria-label="Decrease first innings total">
+                −
+              </button>
+              <input id="first-total" type="number" min="80" max="320" step="1" />
+              <button id="total-up" type="button" aria-label="Increase first innings total">
+                +
+              </button>
+            </div>
+            <input id="total-slider" type="range" min="120" max="300" step="1" />
+            <p id="scenario-line"></p>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Current Chase</h2>
+              <span id="overs-line">-- overs</span>
+            </div>
+            <div class="metric-grid">
+              <div><span>Runs Needed</span><strong id="runs-needed">--</strong></div>
+              <div><span>Balls Left</span><strong id="balls-left">--</strong></div>
+              <div><span>Wickets Lost</span><strong id="wickets-lost">--</strong></div>
+              <div><span>Current Rate</span><strong id="current-rate">--</strong></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="insight-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Team Performance</h2>
+              <span>Historical IPL</span>
+            </div>
+            <div id="team-stats" class="stat-list"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Closest Historical Chases</h2>
+              <span id="similarity-line">Nearest states</span>
+            </div>
+            <div id="similar-list" class="similar-list"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

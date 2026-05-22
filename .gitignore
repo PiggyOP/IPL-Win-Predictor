@@ -1,0 +1,8 @@
+node_modules/
+ipl_json/
+ipl_json.zip
+public/model-data.json
+public/.model-ready
+*.log
+.DS_Store
+srh-rcb-predictor.png
