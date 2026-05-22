@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build": "node scripts/ensure-model-data.mjs",
     "prestart": "node scripts/ensure-model-data.mjs",
     "start": "node server.mjs",
     "build:model": "node scripts/build-model-data.mjs"

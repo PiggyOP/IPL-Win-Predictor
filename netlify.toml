@@ -1,0 +1,9 @@
+[build]
+  command = "node scripts/ensure-model-data.mjs"
+  publish = "public"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/live-score"
+  to = "/.netlify/functions/live-score"
+  status = 200
